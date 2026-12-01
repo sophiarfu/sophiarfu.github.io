@@ -32,10 +32,10 @@ body {
 }
 /* hide everything until the fonts have loaded, so nothing flashes in the wrong font */
 .fonts-loading body { visibility: hidden; }
-.fonts-ready body { animation: pageIn .4s ease both; }
+.fonts-ready body { animation: pageIn .4s ease backwards; }
 body.leaving { animation: pageOut .3s ease forwards; }
-@keyframes pageIn { from { opacity: 0; transform: translateY(8px); } }
-@keyframes pageOut { to { opacity: 0; transform: translateY(-6px); } }
+@keyframes pageIn { from { opacity: 0; } }
+@keyframes pageOut { to { opacity: 0; } }
 
 a { color: inherit; }
 img { max-width: 100%; display: block; }
@@ -461,6 +461,7 @@ main.page {
   left: 50%; top: 50%;
   width: max-content; max-width: min(900px, calc(100vw - 32px));
   max-height: calc(100vh - 48px);
+  max-height: calc(100dvh - 48px);
   display: flex; flex-direction: column;
   background: var(--cream);
   border: 3px solid var(--ink);
@@ -474,6 +475,7 @@ main.page {
 .lightbox.open { opacity: 1; pointer-events: auto; transform: translate(-50%, -50%) scale(1) rotate(0); }
 .lightbox img {
   max-width: 100%; max-height: calc(100vh - 190px);
+  max-height: calc(100dvh - 190px);
   object-fit: contain; border-radius: 10px; margin: 0 auto;
 }
 .lb-text { padding: 10px 6px 0; max-width: 60ch; }
