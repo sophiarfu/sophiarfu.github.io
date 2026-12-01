@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>portfolio · sophia fu</title>
+  <meta name="description" content="sophia fu — physics + psych @ stanford '29. designer, communicator, problem solver.">
+  <link rel="icon" href="assets/star-yellow.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chewy&family=Nanum+Pen+Script&family=Nunito:wght@400;700&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.classList.add("fonts-loading")</script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="home">
+      <div class="avatar"></div>
+      <span class="brand-name">sophia fu</span>
+    </a>
+    <nav><ul class="nav">
+      <li style="--i:0"><a class="squiggle" href="about.html">about</a></li>
+      <li style="--i:1"><a class="squiggle" href="experience.html">experience</a></li>
+      <li style="--i:2"><a class="squiggle" href="bookshelf.html">bookshelf</a></li>
+      <li style="--i:3"><a class="squiggle" href="portfolio.html">portfolio</a></li>
+    </ul></nav>
+  </header>
+
+  <main class="page">
+    <h1 class="page-title">portfolio</h1>
+    <p class="page-sub">a few things i've designed ✎</p>
+
+    <div class="filters" role="group" aria-label="filter projects">
+      <button class="on" data-f="all">all</button>
+      <button data-f="graphic">graphic design</button>
+      <button data-f="ux">ui / ux</button>
+      <button data-f="product">product</button>
+    </div>
+    <!-- ✏️ one <a class="project"> per piece. data-cat must match a filter button's data-f -->
+    <div class="grid">
+      <!-- data-gallery: the images to flip through in the pop-up, in order (first one = cover) -->
+      <a class="project reveal" data-cat="graphic" href="assets/portfolio/calendar-cover-faces.webp" style="--c:#e04f9e"
+         data-gallery="assets/portfolio/calendar-cover-faces.webp, assets/portfolio/september-calendar.webp, assets/portfolio/calendar-test-opposites.webp, assets/portfolio/calendar-painted.webp">
+        <div class="thumb"><img src="assets/portfolio/calendar-cover-faces.webp" alt="design 60 crit-it calendar cover: two abstract faces in complementary pink and green"></div>
+        <span class="count">✦ 4 pages</span>
+        <h3>september 2027 calendar</h3>
+        <p>design 60 calendar project showcasing design principles.</p>
+        <span class="tag">graphic design</span>
+      </a>
+      <a class="project reveal" data-cat="ux" href="assets/portfolio/art-assistant-1-welcome.webp" style="--c:#ffffff"
+         data-gallery="assets/portfolio/art-assistant-1-welcome.webp, assets/portfolio/art-assistant-2-gallery.webp, assets/portfolio/art-assistant-3-project.webp, assets/portfolio/art-assistant-4-chat.webp, assets/portfolio/art-assistant-5-final.webp">
+        <div class="thumb"><img src="assets/portfolio/art-assistant-1-welcome.webp" alt="hand-drawn app screen in coral red: 'hello, sophia! your virtual design hub' with a start now button and art supplies along the bottom"></div>
+        <span class="count">✦ 5 pages</span>
+        <h3>agentic art assistant</h3>
+        <p>sketches for ui for agentic art assistant.</p>
+        <span class="tag">ui / ux</span>
+      </a>
+      <a class="project reveal" data-cat="" href="assets/portfolio/silver-pendant.webp" style="--c:#e9e4dc">
+        <div class="thumb"><img src="assets/portfolio/silver-pendant.webp" alt="hand-cast silver pendant with three organic open loops, held between fingers" style="object-position: center"></div>
+        <h3>silver pendant</h3>
+        <p>learned how to cast and do silversmithing!</p>
+      </a>
+      <a class="project reveal" data-cat="product" href="assets/portfolio/hush-album-cover.webp" style="--c:#c9c9c9">
+        <div class="thumb"><img src="assets/portfolio/hush-album-cover.webp" alt="album cover illustration: three sets of textured red lips on a grainy grey background" style="object-position: center"></div>
+        <h3>hush (album cover)</h3>
+        <p>album cover for hush (still woozy remix) by the marías</p>
+        <span class="tag">product</span>
+      </a>
+      <a class="project reveal" data-cat="product" href="assets/portfolio/indyintegirls-tshirt.webp" style="--c:#dff7ee">
+        <div class="thumb"><img src="assets/portfolio/indyintegirls-tshirt.webp" alt="indyintegirls winter math competition 2024 t-shirt, light green with hand-drawn reindeer, gift, tree and snowman characters, worn in a sign-up promo" style="object-position: center"></div>
+        <h3>indyintegirls t-shirt</h3>
+        <p>designed t-shirts for all-girls math contest</p>
+        <span class="tag">product</span>
+      </a>
+    </div>
+  </main>
+
+  <!-- pop-up viewer: any project whose link points at an image opens here -->
+  <div class="scrim" id="lb-scrim"></div>
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lb-title">
+    <button class="close" id="lb-close" aria-label="close">✕</button>
+    <div class="lb-stage">
+      <button class="lb-arrow prev" id="lb-prev" aria-label="previous image">‹</button>
+      <img id="lb-img" alt="">
+      <button class="lb-arrow next" id="lb-next" aria-label="next image">›</button>
+    </div>
+    <div class="lb-dots" id="lb-dots"></div>
+    <div class="lb-text">
+      <h3 id="lb-title"></h3>
+      <p id="lb-desc"></p>
+    </div>
+  </div>
+
+  <footer>made with ✦ by sophia · <a href="mailto:sophiafu@stanford.edu">say hi</a></footer>
+  <script src="js/main.js"></script>
+  <script>
+    document.querySelectorAll(".filters button").forEach((b) =>
+      b.addEventListener("click", () => {
+        document.querySelectorAll(".filters button").forEach((x) => x.classList.toggle("on", x === b));
+        document.querySelectorAll(".project").forEach((p) =>
+          p.classList.toggle("hide", b.dataset.f !== "all" && p.dataset.cat !== b.dataset.f));
+      })
+    );
+
+    const lb = document.getElementById("lightbox");
+    const lbScrim = document.getElementById("lb-scrim");
+    const lbImg = document.getElementById("lb-img");
+    const dots = document.getElementById("lb-dots");
+    let opener = null, pics = [], at = 0;
+
+    const show = (i) => {
+      at = (i + pics.length) % pics.length;
+      lbImg.classList.remove("swap");
+      void lbImg.offsetWidth;
+      lbImg.src = pics[at];
+      lbImg.classList.add("swap");
+      dots.querySelectorAll("button").forEach((d, j) => d.classList.toggle("on", j === at));
+    };
+    const closeLb = () => {
+      if (!lb.classList.contains("open")) return;
+      lb.classList.remove("open");
+      lbScrim.classList.remove("open");
+      document.body.style.overflow = "";
+      opener?.focus();
+    };
+    document.querySelectorAll(".project").forEach((p) => {
+      const gallery = p.dataset.gallery;
+      if (!gallery && !/\.(webp|png|jpe?g|gif|avif)$/i.test(p.getAttribute("href") || "")) return;
+      p.addEventListener("click", (e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey) return; // let cmd-click open a new tab
+        e.preventDefault();
+        opener = p;
+        pics = gallery ? gallery.split(",").map((x) => x.trim()) : [p.getAttribute("href")];
+        lb.classList.toggle("multi", pics.length > 1);
+        dots.innerHTML = pics.map((_, j) => `<button aria-label="image ${j + 1}"></button>`).join("");
+        dots.querySelectorAll("button").forEach((d, j) => d.addEventListener("click", () => show(j)));
+        const img = p.querySelector("img");
+        lbImg.alt = img ? img.alt : "";
+        document.getElementById("lb-title").textContent = p.querySelector("h3").textContent;
+        document.getElementById("lb-desc").textContent = p.querySelector("p").textContent;
+        show(0);
+        lb.classList.add("open");
+        lbScrim.classList.add("open");
+        document.body.style.overflow = "hidden";
+        document.getElementById("lb-close").focus();
+      });
+    });
+    document.getElementById("lb-prev").addEventListener("click", () => show(at - 1));
+    document.getElementById("lb-next").addEventListener("click", () => show(at + 1));
+    lbScrim.addEventListener("click", closeLb);
+    document.getElementById("lb-close").addEventListener("click", closeLb);
+    addEventListener("keydown", (e) => {
+      if (!lb.classList.contains("open")) return;
+      if (e.key === "Escape") closeLb();
+      if (pics.length > 1 && e.key === "ArrowRight") show(at + 1);
+      if (pics.length > 1 && e.key === "ArrowLeft") show(at - 1);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>bookshelf · sophia fu</title>
+  <meta name="description" content="sophia fu — physics + psych @ stanford '29. designer, communicator, problem solver.">
+  <link rel="icon" href="assets/star-yellow.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chewy&family=Nanum+Pen+Script&family=Nunito:wght@400;700&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.classList.add("fonts-loading")</script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="home">
+      <div class="avatar"></div>
+      <span class="brand-name">sophia fu</span>
+    </a>
+    <nav><ul class="nav">
+      <li style="--i:0"><a class="squiggle" href="about.html">about</a></li>
+      <li style="--i:1"><a class="squiggle" href="experience.html">experience</a></li>
+      <li style="--i:2"><a class="squiggle" href="bookshelf.html">bookshelf</a></li>
+      <li style="--i:3"><a class="squiggle" href="portfolio.html">portfolio</a></li>
+    </ul></nav>
+  </header>
+
+  <main class="page">
+    <h1 class="page-title">bookshelf</h1>
+    <p class="page-sub">books i love, am reading, or want to read — click a spine!</p>
+
+    <div class="shelf-wrap" id="shelves"></div>
+    <div class="scrim" id="scrim"></div>
+    <div class="book-card" id="card" role="dialog" aria-modal="true" aria-labelledby="card-title">
+      <button class="close" id="close" aria-label="close">✕</button>
+      <h3 id="card-title"></h3>
+      <p class="by" id="card-by"></p>
+      <p class="stars" id="card-stars"></p>
+      <p id="card-note"></p>
+    </div>
+  </main>
+
+  <footer>made with ✦ by sophia · <a href="mailto:sophiafu@stanford.edu">say hi</a></footer>
+  <script src="js/main.js"></script>
+  <script src="js/books.js"></script>
+  <script src="js/bookshelf.js"></script>
+</body>
+</html>
